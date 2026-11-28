@@ -31,3 +31,5 @@ npx tailwindcss@3 -c tailwind.config.js -i input.css -o css/tailwind.css --minif
 ## Живі посилання
 - GitHub Pages: https://kenz-kay.github.io/Coldbev/
 - Netlify: https://github-coldbev.netlify.app/
+
+- kenz-kay

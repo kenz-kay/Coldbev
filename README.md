@@ -26,3 +26,8 @@ npx tailwindcss@3 -c tailwind.config.js -i input.css -o css/tailwind.css --minif
 
 ## Запуск
 Відкрити `index.html` у браузері. Окремий сервер не потрібен.
+
+
+## Живі посилання
+- GitHub Pages: https://kenz-kay.github.io/Coldbev/
+- Netlify: https://github-coldbev.netlify.app/

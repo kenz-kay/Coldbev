@@ -1,0 +1,35 @@
+/* =============================================
+   Користувацькі стилі COLDBEV
+   Усе, що можна виразити утилітами, лежить у Tailwind (index.html).
+   Тут лишилося лише те, чого утиліти не вміють.
+   ============================================= */
+
+:root {
+  --color-border: #5b7fa3;
+  --color-primary: #39c5bb;
+}
+
+/* Видимий фокус для навігації з клавіатури */
+:focus-visible {
+  outline: 3px solid var(--color-border);
+  outline-offset: 3px;
+}
+
+/* Hero: ліва частина банера плавно розчиняється у фон (на екранах md і більше) */
+@media (min-width: 768px) {
+  .hero-banner {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%);
+    mask-image: linear-gradient(90deg, transparent, #000 35%);
+  }
+}
+
+/* Нумерація кроків «1 · Зібрати» (лічильник CSS і псевдоелемент) */
+.steps {
+  counter-reset: step;
+}
+
+.steps h3::before {
+  content: counter(step) " · ";
+  counter-increment: step;
+  color: var(--color-primary);
+}

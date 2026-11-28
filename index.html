@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Створюй айсберги й тір-листи онлайн без реєстрації. Повний контроль даних у Canvas JSON, локальне збереження та експорт у PNG 4K чи SVG."
+    />
+    <title>COLDBEV — Конструктор айсбергів та тір-листів онлайн</title>
+
+    <!-- Шрифти: Unbounded (заголовки), Inter (текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Завантаження шрифтів не блокує показ сторінки (media="print" + onload), noscript — запасний варіант -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@600&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@600&display=swap"
+      />
+    </noscript>
+    <!-- Tailwind CSS: зібраний файл (див. tailwind.config.js), без CDN-скрипта, що компілює стилі в браузері -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+
+    <!-- Користувацькі стилі: лише те, що не виражається утилітами Tailwind -->
+    <link rel="stylesheet" href="css/custom-styles.css" />
+  </head>
+
+  <body class="bg-night font-body text-base leading-relaxed text-ink">
+    <!-- Доступність: посилання для пропуску меню (видиме лише при фокусі з клавіатури) -->
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-night"
+      href="#main"
+      >Перейти до змісту</a
+    >
+    <!-- ШАПКА: логотип, меню з випадним списком, мова; на телефоні меню ховається за бургером -->
+    <header class="sticky top-0 z-10 border-b border-surface bg-night/80 backdrop-blur-md">
+      <div class="mx-auto flex min-h-header max-w-page items-center gap-2 px-4 sm:gap-4 sm:px-6 md:gap-6">
+        <a class="mr-auto inline-flex items-center gap-2 font-heading text-base font-bold sm:text-lg md:mr-0" href="#">
+          <img class="h-8 w-8 sm:h-9 sm:w-9" src="assets/logo-symbol-light.svg" alt="" width="36" height="36" />
+          <span>COLDBEV</span>
+        </a>
+
+        <nav
+          id="menu"
+          popover
+          aria-label="Основна навігація"
+          class="fixed inset-x-0 bottom-auto top-header m-0 h-auto w-full overflow-visible border-b border-line bg-night p-6 text-muted md:static md:mr-auto md:flex md:w-auto md:gap-6 md:border-0 md:bg-transparent md:p-0"
+        >
+          <div class="group relative">
+            <a
+              class="inline-flex items-center gap-1 py-3 transition-colors hover:text-ink md:py-0"
+              href="iceberg.html"
+            >
+              Створити <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+            </a>
+            <ul
+              class="pl-4 md:absolute md:left-0 md:top-full md:hidden md:min-w-44 md:rounded-lg md:border md:border-line md:bg-night md:p-2 md:group-focus-within:block md:group-hover:block"
+            >
+              <li><a class="block py-3 transition-colors hover:text-ink md:px-3 md:py-2" href="iceberg.html">Iceberg</a></li>
+              <li><a class="block py-3 transition-colors hover:text-ink md:px-3 md:py-2" href="#widget">Тір-лист</a></li>
+            </ul>
+          </div>
+          <a class="block py-3 transition-colors hover:text-ink md:py-0" href="iceberg.html">Мої чарти</a>
+          <a class="block py-3 transition-colors hover:text-ink md:py-0" href="iceberg.html">Імпорт</a>
+        </nav>
+
+        <div class="inline-flex overflow-hidden rounded-lg border border-line text-sm">
+          <a class="bg-surface px-2.5 py-2 sm:px-3" href="#" aria-current="true">UA</a>
+          <a class="px-2.5 py-2 transition-colors hover:bg-surface sm:px-3" href="#">EN</a>
+        </div>
+        <button
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line transition-colors hover:bg-surface md:hidden"
+          type="button"
+          popovertarget="menu"
+          aria-label="Меню"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO: банер — фон секції (на телефоні під текстом), текст і кнопки ліворуч -->
+      <section
+        class="relative flex flex-col items-stretch overflow-hidden md:min-h-[min(680px,56.25vw)] md:flex-row md:items-center"
+      >
+        <img
+          class="hero-banner order-last mx-auto mb-16 w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] rounded-xl md:absolute md:right-0 md:top-0 md:mx-0 md:mb-0 md:h-full md:w-auto md:max-w-none md:rounded-none"
+          src="assets/hero_bg_web.jpg"
+          alt="Айсберг в океані"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+        <div class="mx-auto w-full max-w-page px-4 sm:px-6">
+          <div class="relative flex flex-col gap-6 py-6 md:max-w-lg md:items-start md:py-16">
+            <h1 class="font-heading text-2xl leading-tight md:text-3xl">
+              Створюй айсберги та тір-листи для контенту за хвилини
+            </h1>
+            <p class="text-muted">
+              Перетворюй ідеї на візуальні рейтинги. Працюй у браузері й експортуй готову
+              графіку в PNG 4K із прозорим фоном або в SVG для монтажу.
+            </p>
+            <div class="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+              <a
+                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-night transition duration-200 hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+                href="iceberg.html"
+                >Створити айсберг</a
+              >
+              <a
+                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-line px-6 py-3 font-medium transition-colors hover:bg-surface"
+                href="#widget"
+                >Створити тір-лист</a
+              >
+            </div>
+            <p class="text-muted">Без реєстрації · У браузері · PNG 4K і SVG</p>
+            <a class="text-primary transition-colors hover:text-primary-hover" href="iceberg.html">Імпортувати JSON →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЯК ЦЕ ПРАЦЮЄ: три кроки (нумерацію додає custom-styles.css) -->
+      <section class="border-t border-surface py-16" id="how-it-works">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Як це працює</h2>
+          <ol class="steps grid gap-6 md:grid-cols-3">
+            <li class="rounded-xl border border-line bg-surface p-4 text-center md:p-6">
+              <h3 class="font-heading text-base md:text-lg">Зібрати</h3>
+            </li>
+            <li class="rounded-xl border border-line bg-surface p-4 text-center md:p-6">
+              <h3 class="font-heading text-base md:text-lg">Зберегти у браузері</h3>
+            </li>
+            <li class="rounded-xl border border-line bg-surface p-4 text-center md:p-6">
+              <h3 class="font-heading text-base md:text-lg">Експортувати</h3>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- РЕЖИМИ: два формати чартів (блок «Послуги / Продукти») -->
+      <section class="border-t border-surface py-16" id="modes">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Два режими</h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
+              <h3 class="font-heading text-base md:text-lg">Айсберг-чарт</h3>
+              <p class="text-muted">
+                Збирай чарт за рівнями: від найвідомішого до найприхованішого. Елементи
+                розміщуються перетягуванням прямо на полотні.
+              </p>
+              <a class="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg px-6 py-3 font-medium transition duration-200 sm:w-fit bg-primary text-night hover:bg-primary-hover hover:shadow-lg hover:shadow-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night" href="iceberg.html">Створити айсберг</a>
+            </article>
+            <article class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
+              <h3 class="font-heading text-base md:text-lg">Тір-лист</h3>
+              <p class="text-muted">
+                Ранжуй будь-що за рівнями від S до D. Перетягуй елементи між рядками й
+                отримуй готовий рейтинг.
+              </p>
+              <a class="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg px-6 py-3 font-medium transition-colors sm:w-fit border border-line hover:bg-night" href="#widget">Створити тір-лист</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ПЕРЕВАГИ: 2 колонки на телефоні, 4 на десктопі -->
+      <section class="border-t border-surface py-16" id="benefits">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Переваги</h2>
+          <div class="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+            <article class="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 md:p-6">
+              <img class="h-12 w-12" src="assets/icon-security-dark.svg" alt="" width="48" height="48" loading="lazy" />
+              <h3 class="break-words font-heading text-base md:text-lg">Дані</h3>
+              <p class="text-muted">Canvas JSON</p>
+            </article>
+            <article class="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 md:p-6">
+              <img class="h-12 w-12" src="assets/icon-levels-dark.svg" alt="" width="48" height="48" loading="lazy" />
+              <h3 class="break-words font-heading text-base md:text-lg">Історія</h3>
+              <p class="text-muted">Відкат версій</p>
+            </article>
+            <article class="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 md:p-6">
+              <img class="h-12 w-12" src="assets/icon-export-dark.svg" alt="" width="48" height="48" loading="lazy" />
+              <h3 class="break-words font-heading text-base md:text-lg">Експорт</h3>
+              <p class="text-muted">PNG 4K · SVG</p>
+            </article>
+            <article class="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 md:p-6">
+              <img class="h-12 w-12" src="assets/icon-import-dark.svg" alt="" width="48" height="48" loading="lazy" />
+              <h3 class="break-words font-heading text-base md:text-lg">UA і mobile</h3>
+              <p class="text-muted">Темна тема</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- МЕДІАІНТЕГРАЦІЯ 1. Відео YouTube: <iframe> в адаптивному контейнері 16:9 (aspect-video),
+           з атрибутом title для скрінрідерів і loading="lazy". ID відео — частина src після /embed/. -->
+      <section class="border-t border-surface py-16" id="video">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Відео</h2>
+          <div class="mx-auto aspect-video w-full max-w-3xl overflow-hidden rounded-2xl border border-line">
+            <iframe
+              class="h-full w-full"
+              src="https://www.youtube-nocookie.com/embed/mLwviUZfk2E"
+              title="Тематичне відео на YouTube"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- ДЛЯ КОГО: три типи користувачів -->
+      <section class="border-t border-surface py-16" id="audience">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Для кого</h2>
+          <ul class="grid gap-6 md:grid-cols-3">
+            <li class="rounded-xl border border-line bg-surface p-4 text-center md:p-6">
+              <h3 class="font-heading text-base md:text-lg">Креатори</h3>
+            </li>
+            <li class="rounded-xl border border-line bg-surface p-4 text-center md:p-6">
+              <h3 class="font-heading text-base md:text-lg">Архівісти</h3>
+            </li>
+            <li class="rounded-xl border border-line bg-surface p-4 text-center md:p-6">
+              <h3 class="font-heading text-base md:text-lg">Звичайні користувачі</h3>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ПРО ПРОЄКТ: текст із ЛР №2 (контент-карта) -->
+      <section class="border-t border-surface py-16" id="about">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Про проєкт</h2>
+          <div class="grid max-w-3xl gap-4 text-muted">
+            <p>
+              Після раптового закриття icebergcharts.com тисячі дослідників lost-media, архівістів
+              та творців контенту залишилися без зручного інструмента. Більшість генераторів
+              перевантажені рекламою, вимагають реєстрації або зберігають карти знань на
+              сторонніх серверах.
+            </p>
+            <p>
+              COLDBEV працює за принципом Client-Side First: редактор повністю у твоєму браузері,
+              без акаунтів і хмарних баз даних. Єдине джерело правди — відкритий локальний формат
+              Canvas JSON.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ТВОЇ ДАНІ — ТВОЇ: де зберігаються чарти і нагадування про бекап -->
+      <section class="border-t border-surface py-16">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Твої дані — твої</h2>
+          <div
+            class="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6 md:flex-row md:items-center md:justify-between"
+          >
+            <p>Чарти зберігаються у твоєму браузері. Не забувай робити бекап у Canvas JSON.</p>
+            <a class="text-primary transition-colors hover:text-primary-hover" href="#about">→ Як зберігаються дані</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ВІДЖЕТ: плейсхолдер (за потреби замінимо або приберемо) + кнопка -->
+      <section class="border-t border-surface py-16">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Інтерактивний приклад</h2>
+          <!-- МЕДІАІНТЕГРАЦІЯ 2. Сторонній інтерактивний віджет (CodePen) в адаптивному контейнері.
+               Тут пізніше з'явиться редактор COLDBEV. -->
+          <div id="widget" class="overflow-hidden rounded-2xl border border-line bg-surface">
+            <iframe
+              class="h-80 w-full md:h-96"
+              src="https://codepen.io/yuhomyan/embed/OJMejWJ?default-tab=result&theme-id=dark"
+              title="Інтерактивний віджет: демо з CodePen"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="mt-6 text-center">
+            <a
+              class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-night transition duration-200 hover:bg-primary-hover sm:w-auto hover:shadow-lg hover:shadow-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+              href="iceberg.html"
+              >Створити айсберг</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ЗВОРОТНИЙ ЗВ’ЯЗОК: форма та стани форми -->
+      <section class="border-t border-surface py-16" id="contact">
+        <div class="mx-auto max-w-page px-4 sm:px-6">
+          <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Зворотний зв’язок</h2>
+          <div class="grid gap-12 md:grid-cols-2 md:items-start">
+            <form class="grid gap-2">
+              <label class="text-sm" for="type">Тип звернення</label>
+              <select
+                id="type"
+                name="type"
+                required
+                class="mb-2 min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-ink focus-visible:border-primary"
+              >
+                <option value="">Оберіть тип</option>
+                <option>Питання</option>
+                <option>Ідея</option>
+                <option>Помилка</option>
+              </select>
+              <label class="text-sm" for="message">Повідомлення (до 1000 символів)</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                maxlength="1000"
+                required
+                class="mb-2 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-ink focus-visible:border-primary"
+              ></textarea>
+              <label class="text-sm" for="email">E-mail (необов’язково)</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="name@example.com"
+                autocomplete="email"
+                class="mb-2 min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-ink focus-visible:border-primary placeholder:text-muted"
+              />
+              <button
+                class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-night transition duration-200 hover:bg-primary-hover sm:w-auto sm:justify-self-start hover:shadow-lg hover:shadow-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+                type="submit"
+              >
+                Надіслати
+              </button>
+            </form>
+
+            <!-- Стани форми з Figma: поки статичні, пізніше їх показуватиме скрипт -->
+            <aside class="grid gap-2 md:self-start">
+              <p class="text-muted">Стани форми</p>
+              <p class="rounded-lg bg-surface px-3.5 py-3">Успіх. Дякуємо!</p>
+              <p class="rounded-lg bg-surface px-3.5 py-3">Помилка валідації</p>
+              <p class="rounded-lg bg-surface px-3.5 py-3">
+                Помилка мережі ·
+                <a class="text-primary transition-colors hover:text-primary-hover" href="#contact">Спробувати ще раз</a>
+              </p>
+            </aside>
+          </div>
+
+          <!-- МЕДІАІНТЕГРАЦІЯ 3. Карта Google Maps: <iframe> у контейнері з фіксованими пропорціями,
+               title для скрінрідерів і loading="lazy". -->
+          <div class="mt-12">
+            <h3 class="mb-2 font-heading text-base md:text-lg">Де нас знайти</h3>
+            <p class="mb-4 text-muted">Проєкт створено на кафедрі САП НУ «Львівська політехніка».</p>
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-line md:aspect-[21/9]">
+              <iframe
+                class="h-full w-full"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2573.329917567392!2d24.008481515709175!3d49.83625817939535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add79af0e4d9d%3A0xa95470e031eb25c0!2z0JrQsNGE0LXQtNGA0LAg0KHQkNCf0KA!5e0!3m2!1suk!2sua!4v1641753753230!5m2!1suk!2sua"
+                title="Інтерактивна карта: кафедра САП, Львівська політехніка"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ПІДВАЛ: 2 колонки на телефоні, 4 на десктопі -->
+    <footer class="border-t border-surface bg-surface py-16">
+      <div class="mx-auto grid max-w-page grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4">
+        <div class="grid content-start justify-items-start gap-2">
+          <a class="inline-flex items-center gap-2 font-heading text-lg font-bold" href="#">
+            <img src="assets/logo-symbol-light.svg" alt="" width="36" height="36" loading="lazy" />
+            <span>COLDBEV</span>
+          </a>
+          <p class="text-muted">Айсберги й тір-листи за кілька хвилин.</p>
+        </div>
+        <nav class="grid content-start justify-items-start gap-2" aria-label="Продукт">
+          <p class="font-medium">Продукт</p>
+          <div class="text-muted">
+            <a class="transition-colors hover:text-ink" href="iceberg.html">Iceberg</a> ·
+            <a class="transition-colors hover:text-ink" href="#widget">Tier</a>
+          </div>
+          <div class="text-muted">
+            <a class="transition-colors hover:text-ink" href="iceberg.html">Мої чарти</a> ·
+            <a class="transition-colors hover:text-ink" href="iceberg.html">Імпорт</a>
+          </div>
+        </nav>
+        <nav class="grid content-start justify-items-start gap-2" aria-label="Довідка">
+          <p class="font-medium">Довідка</p>
+          <a class="text-muted transition-colors hover:text-ink" href="#about">Формат Canvas JSON</a>
+          <a class="text-muted transition-colors hover:text-ink" href="#about">Про проєкт</a>
+        </nav>
+        <nav class="grid content-start justify-items-start gap-2" aria-label="Зв’язок">
+          <p class="font-medium">Зв’язок</p>
+          <a class="text-muted transition-colors hover:text-ink" href="#contact">Зворотний зв’язок</a>
+          <div class="inline-flex overflow-hidden rounded-lg border border-line text-sm">
+            <a class="bg-night px-3 py-2" href="#" aria-current="true">UA</a>
+            <a class="px-3 py-2 transition-colors hover:bg-night" href="#">EN</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

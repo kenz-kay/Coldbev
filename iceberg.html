@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Редактор айсбергів COLDBEV: рівні, пункти з посиланнями, маркери, сайдбари з описом і фото, експорт у PNG та JSON. Без реєстрації, дані лише у твоєму браузері."
+    />
+    <title>Редактор айсбергів — COLDBEV</title>
+
+    <!-- Шрифти: Unbounded (заголовки), Inter (текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Завантаження шрифтів не блокує показ сторінки (media="print" + onload), noscript — запасний варіант -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@600&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@600&display=swap"
+      />
+    </noscript>
+    <!-- Tailwind CSS: зібраний файл (див. tailwind.config.js), без CDN-скрипта, що компілює стилі в браузері -->
+    <link rel="stylesheet" href="css/tailwind.css" />
+
+    <!-- Користувацькі стилі: лише те, що не виражається утилітами Tailwind -->
+    <link rel="stylesheet" href="css/custom-styles.css" />
+  </head>
+
+  <body class="bg-night font-body text-base leading-relaxed text-ink">
+        <!-- Доступність: посилання для пропуску меню (видиме лише при фокусі з клавіатури) -->
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-night"
+      href="#main"
+      >Перейти до змісту</a
+    >
+    <!-- ШАПКА: логотип, меню з випадним списком, мова; на телефоні меню ховається за бургером -->
+    <header class="sticky top-0 z-10 border-b border-surface bg-night/80 backdrop-blur-md">
+      <div class="mx-auto flex min-h-header max-w-page items-center gap-2 px-4 sm:gap-4 sm:px-6 md:gap-6">
+        <a class="mr-auto inline-flex items-center gap-2 font-heading text-base font-bold sm:text-lg md:mr-0" href="index.html">
+          <img class="h-8 w-8 sm:h-9 sm:w-9" src="assets/logo-symbol-light.svg" alt="" width="36" height="36" />
+          <span>COLDBEV</span>
+        </a>
+
+        <nav
+          id="menu"
+          popover
+          aria-label="Основна навігація"
+          class="fixed inset-x-0 bottom-auto top-header m-0 h-auto w-full overflow-visible border-b border-line bg-night p-6 text-muted md:static md:mr-auto md:flex md:w-auto md:gap-6 md:border-0 md:bg-transparent md:p-0"
+        >
+          <div class="group relative">
+            <a
+              class="inline-flex items-center gap-1 py-3 transition-colors hover:text-ink md:py-0"
+              href="iceberg.html"
+            >
+              Створити <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+            </a>
+            <ul
+              class="pl-4 md:absolute md:left-0 md:top-full md:hidden md:min-w-44 md:rounded-lg md:border md:border-line md:bg-night md:p-2 md:group-focus-within:block md:group-hover:block"
+            >
+              <li><a aria-current="page" class="block py-3 transition-colors hover:text-ink md:px-3 md:py-2" href="iceberg.html">Iceberg</a></li>
+              <li><a class="block py-3 transition-colors hover:text-ink md:px-3 md:py-2" href="index.html#widget">Тір-лист</a></li>
+            </ul>
+          </div>
+          <a class="block py-3 transition-colors hover:text-ink md:py-0" href="iceberg.html">Мої чарти</a>
+          <a class="block py-3 transition-colors hover:text-ink md:py-0" href="iceberg.html">Імпорт</a>
+        </nav>
+
+        <div class="inline-flex overflow-hidden rounded-lg border border-line text-sm">
+          <a class="bg-surface px-2.5 py-2 sm:px-3" href="#" aria-current="true">UA</a>
+          <a class="px-2.5 py-2 transition-colors hover:bg-surface sm:px-3" href="#">EN</a>
+        </div>
+        <button
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line transition-colors hover:bg-surface md:hidden"
+          type="button"
+          popovertarget="menu"
+          aria-label="Меню"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto w-full max-w-page px-4 py-8 sm:px-6 md:py-12">
+      <h1 class="font-heading text-2xl leading-tight md:text-3xl">Редактор айсбергів</h1>
+      <p class="mt-3 max-w-2xl text-muted">
+        Додавай теми по рівнях: від поверхні до найглибшого. До кожного рівня можна дописати пояснення й додати
+        фото. Усе зберігається в твоєму браузері, без реєстрації.
+      </p>
+
+      <!-- Назва айсберга -->
+      <section class="mt-6" aria-labelledby="title-h">
+        <h2 id="title-h" class="sr-only">Назва айсберга</h2>
+        <label class="text-sm text-muted" for="title">Назва айсберга</label>
+        <input
+          id="title"
+          class="mt-1 w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-lg text-ink placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          placeholder="Наприклад: Загадки інтернету"
+          autocomplete="off"
+        />
+      </section>
+
+      <!-- Маркери: колір фарбує текст пункту, символ додає бейдж зверху -->
+      <section class="mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-6" aria-labelledby="mk-h">
+        <h2 id="mk-h" class="font-heading text-base md:text-lg">Маркери</h2>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <input id="mk-n" class="w-full min-w-0 rounded-lg border border-line bg-night px-3 py-2 text-sm text-ink placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:w-48" placeholder="Назва маркера" aria-label="Назва маркера" autocomplete="off" />
+          <input id="mk-c" type="color" value="#39c5bb" class="h-10 w-12 cursor-pointer rounded-lg border border-line bg-night p-1" aria-label="Колір маркера" />
+          <input id="mk-s" class="w-24 min-w-0 rounded-lg border border-line bg-night px-3 py-2 text-sm text-ink placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" maxlength="2" placeholder="Символ" aria-label="Символ-бейдж (необов’язково)" autocomplete="off" />
+          <button class="inline-flex min-h-10 items-center justify-center rounded-lg border border-line px-3 py-2 text-sm transition-colors hover:bg-night focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" type="button" data-act="addmk">+ Створити маркер</button>
+        </div>
+        <div id="legend" class="mt-4 flex flex-wrap gap-2 text-sm"></div>
+      </section>
+
+      <!-- Сам айсберг -->
+      <section class="mt-6" aria-labelledby="ice-h">
+        <h2 id="ice-h" class="sr-only">Айсберг</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="text-sm text-muted">Усього пунктів: <b id="total" class="text-ink">0</b></p>
+          <span class="ml-auto"></span>
+          <button class="inline-flex min-h-10 items-center justify-center rounded-lg border border-line px-3 py-2 text-sm transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" type="button" data-act="json">JSON: імпорт / експорт</button>
+          <button class="inline-flex min-h-10 items-center justify-center rounded-lg border border-primary bg-primary px-3 py-2 text-sm font-medium text-night transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" type="button" data-act="png">Зберегти як PNG</button>
+        </div>
+
+        <div id="ice" class="mt-3 text-white"></div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button class="inline-flex min-h-10 items-center justify-center rounded-lg border border-primary bg-primary px-3 py-2 text-sm font-medium text-night transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" type="button" data-act="addlvl">+ Додати рівень</button>
+          <button class="inline-flex min-h-10 items-center justify-center rounded-lg border border-line px-3 py-2 text-sm text-red-400 transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" type="button" data-act="clear">Очистити айсберг</button>
+          <span id="st" class="text-sm text-muted" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+        <!-- ПІДВАЛ: 2 колонки на телефоні, 4 на десктопі -->
+    <footer class="border-t border-surface bg-surface py-16">
+      <div class="mx-auto grid max-w-page grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4">
+        <div class="grid content-start justify-items-start gap-2">
+          <a class="inline-flex items-center gap-2 font-heading text-lg font-bold" href="index.html">
+            <img src="assets/logo-symbol-light.svg" alt="" width="36" height="36" loading="lazy" />
+            <span>COLDBEV</span>
+          </a>
+          <p class="text-muted">Айсберги й тір-листи за кілька хвилин.</p>
+        </div>
+        <nav class="grid content-start justify-items-start gap-2" aria-label="Продукт">
+          <p class="font-medium">Продукт</p>
+          <div class="text-muted">
+            <a class="transition-colors hover:text-ink" href="iceberg.html">Iceberg</a> ·
+            <a class="transition-colors hover:text-ink" href="index.html#widget">Tier</a>
+          </div>
+          <div class="text-muted">
+            <a class="transition-colors hover:text-ink" href="iceberg.html">Мої чарти</a> ·
+            <a class="transition-colors hover:text-ink" href="iceberg.html">Імпорт</a>
+          </div>
+        </nav>
+        <nav class="grid content-start justify-items-start gap-2" aria-label="Довідка">
+          <p class="font-medium">Довідка</p>
+          <a class="text-muted transition-colors hover:text-ink" href="index.html#about">Формат Canvas JSON</a>
+          <a class="text-muted transition-colors hover:text-ink" href="index.html#about">Про проєкт</a>
+        </nav>
+        <nav class="grid content-start justify-items-start gap-2" aria-label="Зв’язок">
+          <p class="font-medium">Зв’язок</p>
+          <a class="text-muted transition-colors hover:text-ink" href="index.html#contact">Зворотний зв’язок</a>
+          <div class="inline-flex overflow-hidden rounded-lg border border-line text-sm">
+            <a class="bg-night px-3 py-2" href="#" aria-current="true">UA</a>
+            <a class="px-3 py-2 transition-colors hover:bg-night" href="#">EN</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog id="dlg" class="w-[min(92vw,560px)] rounded-xl border border-line bg-night p-5 text-ink backdrop:bg-black/60">
+      <div id="dbody"></div>
+    </dialog>
+    <script src="js/iceberg.js" defer></script>
+  </body>
+</html>

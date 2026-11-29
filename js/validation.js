@@ -49,22 +49,35 @@ function showSuccess(id) {
   err.textContent = "";
   mark(id, true);
 }
-const run = (id, ok, msg) => {
-  ok ? showSuccess(id) : showError(id, msg);
-  return ok;
-};
 
 /* ---------- Правила валідації ---------- */
-const validateName = () => run("username", $("username").value.trim().length >= 2, "Ім’я має містити щонайменше 2 символи.");
-const validateEmail = () => run("email", EMAIL.test($("email").value.trim()), "Введіть коректну адресу, наприклад user@mail.com.");
-const validatePhone = () => run("phone", PHONE.test($("phone").value), "Формат: +380 та 9 цифр, наприклад +380501234567.");
-const validateType = () => run("type", !!$("type").value, "Оберіть тип звернення.");
-const validateMessage = () => run("message", $("message").value.trim().length >= 10, "Повідомлення має містити щонайменше 10 символів.");
-const validateAgreement = () => run("agreement", $("agreement").checked, "Потрібна згода з політикою конфіденційності.");
+// Єдине місце з правилами: перевірка + текст помилки
+const RULES = {
+  username: { ok: () => $("username").value.trim().length >= 2, msg: "Ім’я має містити щонайменше 2 символи." },
+  email: { ok: () => EMAIL.test($("email").value.trim()), msg: "Введіть коректну адресу, наприклад user@mail.com." },
+  phone: { ok: () => PHONE.test($("phone").value), msg: "Формат: +380 та 9 цифр, наприклад +380501234567." },
+  type: { ok: () => !!$("type").value, msg: "Оберіть тип звернення." },
+  message: { ok: () => $("message").value.trim().length >= 10, msg: "Повідомлення має містити щонайменше 10 символів." },
+  agreement: { ok: () => $("agreement").checked, msg: "Потрібна згода з політикою конфіденційності." },
+};
+// Перевіряє поле й показує стан (помилка або успіх)
+function run(id) {
+  const ok = RULES[id].ok();
+  ok ? showSuccess(id) : showError(id, RULES[id].msg);
+  return ok;
+}
+const validateName = () => run("username");
+const validateEmail = () => run("email");
+const validatePhone = () => run("phone");
+const validateType = () => run("type");
+const validateMessage = () => run("message");
+const validateAgreement = () => run("agreement");
 const VALIDATORS = {
   username: validateName, email: validateEmail, phone: validatePhone,
   type: validateType, message: validateMessage, agreement: validateAgreement,
 };
+// Чи всі поля правильні (без зміни інтерфейсу)
+const allValid = () => IDS.every((id) => RULES[id].ok());
 
 /* Телефон: прибираємо пробіли, дужки, дефіси й літери; 0501234567 → +380501234567 */
 function normPhone(v) {
@@ -83,6 +96,13 @@ function setState(name, text) {
   $("formStatus").textContent = text || "";
 }
 
+// Якщо після невдалої спроби всі поля стали правильними — знімаємо підсвічення «Помилка валідації»
+function syncPanel() {
+  if ($("stateError").classList.contains("ring-2") && allValid()) {
+    setState(null, "Усі поля заповнено правильно. Можна надсилати.");
+  }
+}
+
 /* ---------- Динамічна валідація: input, change, blur ---------- */
 IDS.forEach((id) => {
   const el = $(id);
@@ -91,10 +111,12 @@ IDS.forEach((id) => {
     if (id === "phone") el.value = normPhone(el.value);
     if (instant) touched[id] = true;
     if (touched[id]) VALIDATORS[id]();
+    syncPanel();
   });
   el.addEventListener("blur", () => {
     touched[id] = true;
     VALIDATORS[id]();
+    syncPanel();
   });
 });
 

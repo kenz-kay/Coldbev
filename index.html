@@ -44,7 +44,7 @@
     <header class="sticky top-0 z-10 border-b border-surface bg-night/80 backdrop-blur-md">
       <div class="mx-auto flex min-h-header max-w-page items-center gap-2 px-4 sm:gap-4 sm:px-6 md:gap-6">
         <a class="mr-auto inline-flex items-center gap-2 font-heading text-base font-bold sm:text-lg md:mr-0" href="#">
-          <img class="h-8 w-8 sm:h-9 sm:w-9" src="assets/logo-symbol-light.svg" alt="" width="36" height="36" />
+          <img class="h-8 w-8 sm:h-9 sm:w-9" src="assets/logo-symbol-dark.svg" alt="" width="36" height="36" />
           <span>COLDBEV</span>
         </a>
 
@@ -298,55 +298,70 @@
       <section class="border-t border-surface py-16" id="contact">
         <div class="mx-auto max-w-page px-4 sm:px-6">
           <h2 class="mb-6 font-heading text-2xl leading-tight md:text-3xl">Зворотний зв’язок</h2>
-          <div class="grid gap-12 md:grid-cols-2 md:items-start">
-            <form class="grid gap-2">
-              <label class="text-sm" for="type">Тип звернення</label>
-              <select
-                id="type"
-                name="type"
-                required
-                class="mb-2 min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-ink focus-visible:border-primary"
-              >
-                <option value="">Оберіть тип</option>
-                <option>Питання</option>
-                <option>Ідея</option>
-                <option>Помилка</option>
-              </select>
-              <label class="text-sm" for="message">Повідомлення (до 1000 символів)</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                maxlength="1000"
-                required
-                class="mb-2 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-ink focus-visible:border-primary"
-              ></textarea>
-              <label class="text-sm" for="email">E-mail (необов’язково)</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="name@example.com"
-                autocomplete="email"
-                class="mb-2 min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-ink focus-visible:border-primary placeholder:text-muted"
-              />
-              <button
-                class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-night transition duration-200 hover:bg-primary-hover sm:w-auto sm:justify-self-start hover:shadow-lg hover:shadow-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night"
-                type="submit"
-              >
-                Надіслати
-              </button>
+          <p class="mb-6 max-w-2xl text-muted">
+            Напишіть нам: питання, ідею чи повідомлення про помилку. Поля, позначені <span class="text-primary" aria-hidden="true">*</span><span class="sr-only">зірочкою</span>, обов’язкові.
+          </p>
+          <div class="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
+            <form id="feedbackForm" novalidate class="grid gap-5 md:grid-cols-2" aria-label="Форма зворотного зв’язку">
+                <div class="grid content-start gap-2">
+                  <label class="text-sm" for="username">Ім’я <span class="text-primary" aria-hidden="true">*</span> <span class="ok hidden text-green-400" aria-hidden="true">✓</span></label>
+                  <input id="username" name="username" type="text" autocomplete="name" required aria-describedby="usernameError" aria-invalid="false" class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted focus-visible:border-primary" />
+                  <p id="usernameError" class="hidden text-sm text-red-300"></p>
+                </div>
+                <div class="grid content-start gap-2">
+                  <label class="text-sm" for="email">E-mail <span class="text-primary" aria-hidden="true">*</span> <span class="ok hidden text-green-400" aria-hidden="true">✓</span></label>
+                  <input id="email" name="email" type="email" inputmode="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="emailError" aria-invalid="false" class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted focus-visible:border-primary" />
+                  <p id="emailError" class="hidden text-sm text-red-300"></p>
+                </div>
+                <div class="grid content-start gap-2">
+                  <label class="text-sm" for="phone">Телефон <span class="text-primary" aria-hidden="true">*</span> <span class="ok hidden text-green-400" aria-hidden="true">✓</span></label>
+                  <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="+380501234567" required aria-describedby="phoneHint phoneError" aria-invalid="false" class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted focus-visible:border-primary" />
+                  <p id="phoneHint" class="text-xs text-muted">Формат +380XXXXXXXXX. Номер, що починається з 0, перетвориться автоматично.</p>
+                  <p id="phoneError" class="hidden text-sm text-red-300"></p>
+                </div>
+                <div class="grid content-start gap-2">
+                  <label class="text-sm" for="type">Тип звернення <span class="text-primary" aria-hidden="true">*</span> <span class="ok hidden text-green-400" aria-hidden="true">✓</span></label>
+                  <select id="type" name="type" required aria-describedby="typeError" aria-invalid="false" class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted focus-visible:border-primary">
+                    <option value="">Оберіть тип</option>
+                    <option>Питання</option>
+                    <option>Ідея</option>
+                    <option>Помилка</option>
+                  </select>
+                  <p id="typeError" class="hidden text-sm text-red-300"></p>
+                </div>
+                <div class="grid content-start gap-2 md:col-span-2">
+                  <label class="text-sm" for="message">Повідомлення (до 1000 символів) <span class="text-primary" aria-hidden="true">*</span> <span class="ok hidden text-green-400" aria-hidden="true">✓</span></label>
+                  <textarea id="message" name="message" rows="5" maxlength="1000" required aria-describedby="messageError" aria-invalid="false" class="block min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-base text-ink transition-colors placeholder:text-muted focus-visible:border-primary resize-y"></textarea>
+                  <p id="messageError" class="hidden text-sm text-red-300"></p>
+                </div>
+              <div class="grid content-start gap-2 md:col-span-2">
+                <label class="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+                  <input id="agreement" name="agreement" type="checkbox" required aria-describedby="agreementError" aria-invalid="false" class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-primary" />
+                  <span>Погоджуюсь з політикою конфіденційності <span class="text-primary" aria-hidden="true">*</span></span>
+                </label>
+                <p id="agreementError" class="hidden text-sm text-red-300"></p>
+              </div>
+              <div class="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center md:justify-between">
+                <button
+                  class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-night transition duration-200 hover:bg-primary-hover sm:w-auto hover:shadow-lg hover:shadow-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+                  type="submit"
+                >
+                  Надіслати
+                </button>
+                <p class="text-xs text-muted">Демонстрація: дані нікуди не надсилаються, бо серверної частини немає.</p>
+              </div>
             </form>
 
-            <!-- Стани форми з Figma: поки статичні, пізніше їх показуватиме скрипт -->
-            <aside class="grid gap-2 md:self-start">
+            <!-- Стани форми з Figma: тепер їх підсвічує скрипт (js/validation.js) -->
+            <aside class="grid gap-2 lg:self-start" aria-label="Стани форми">
               <p class="text-muted">Стани форми</p>
-              <p class="rounded-lg bg-surface px-3.5 py-3">Успіх. Дякуємо!</p>
-              <p class="rounded-lg bg-surface px-3.5 py-3">Помилка валідації</p>
-              <p class="rounded-lg bg-surface px-3.5 py-3">
+              <p id="stateSuccess" class="rounded-lg bg-surface px-3.5 py-3">Успіх. Дякуємо!</p>
+              <p id="stateError" class="rounded-lg bg-surface px-3.5 py-3">Помилка валідації</p>
+              <p id="stateNetwork" class="rounded-lg bg-surface px-3.5 py-3">
                 Помилка мережі ·
                 <a class="text-primary transition-colors hover:text-primary-hover" href="#contact">Спробувати ще раз</a>
               </p>
+              <p id="formStatus" class="sr-only" role="status"></p>
             </aside>
           </div>
 
@@ -375,7 +390,7 @@
       <div class="mx-auto grid max-w-page grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4">
         <div class="grid content-start justify-items-start gap-2">
           <a class="inline-flex items-center gap-2 font-heading text-lg font-bold" href="#">
-            <img src="assets/logo-symbol-light.svg" alt="" width="36" height="36" loading="lazy" />
+            <img src="assets/logo-symbol-dark.svg" alt="" width="36" height="36" loading="lazy" />
             <span>COLDBEV</span>
           </a>
           <p class="text-muted">Айсберги й тір-листи за кілька хвилин.</p>
@@ -406,5 +421,22 @@
         </nav>
       </div>
     </footer>
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mText">
+      <div class="w-full max-w-md rounded-2xl border border-line bg-night p-6 text-center shadow-2xl">
+        <p class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary text-2xl text-night" aria-hidden="true">✓</p>
+        <h2 id="mTitle" class="mt-4 font-heading text-xl">Дякуємо!</h2>
+        <p id="mText" class="mt-2 text-muted">
+          Форма успішно пройшла клієнтську валідацію. Це демонстрація успішного надсилання: дані на сервер не передаються.
+        </p>
+        <button
+          id="closeBtn"
+          type="button"
+          class="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-night transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+        >
+          Закрити
+        </button>
+      </div>
+    </div>
+    <script src="js/validation.js" defer></script>
   </body>
 </html>
